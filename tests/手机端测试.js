@@ -1,0 +1,46 @@
+const {JSDOM}=require('jsdom');const fs=require('fs');
+const dir=__dirname + '/../';
+let html=fs.readFileSync(dir+'index.html','utf8');
+html=html.replace(/<link rel="stylesheet" href="style.css">/,'');
+html=html.replace(/<script src="([^"]+)"><\/script>/g,(m,f)=>'<script>'+fs.readFileSync(dir+f,'utf8').replace(/<\/script/g,'<\\/script')+'</script>');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){
+ w.matchMedia=q=>({matches:/max-width:768/.test(q),addEventListener(){},addListener(){}});
+ w.scrollTo=()=>{};w.confirm=()=>true;
+ w.HTMLElement.prototype.scrollIntoView=function(){};
+}});
+const w=dom.window,d=w.document;
+w.addEventListener('error',e=>console.log('ERR',e.message));
+setTimeout(()=>{
+ const ok=(c,m)=>console.log(c?'PASS':'FAIL',m);
+ ok(d.body.classList.contains('mv-edit'),'默认编辑视图');
+ ok(d.querySelectorAll('#m-edit .m-card').length>=3,'表单卡片 '+d.querySelectorAll('#m-edit .m-card').length);
+ const A=w.App;
+ const nameTa=d.querySelector('#m-edit .m-card textarea');nameTa.value='张三 **x**';nameTa.dispatchEvent(new w.Event('input'));
+ ok(A.model.name.includes('<b>x</b>'),'姓名写回 '+A.model.name);
+ const bt=d.querySelector('#m-edit .m-brow textarea');bt.value='新要点 **12%**';bt.dispatchEvent(new w.Event('input'));
+ ok(A.model.sections.some(s=>s.items.some(i=>i.bullets.some(b=>b.includes('<b>12%</b>')))),'要点写回');
+ const before=A.model.sections[0].items.length;
+ [...d.querySelectorAll('#m-edit .m-bar.add .mb')].filter(b=>b.textContent.includes('经历'))[0].click();
+ ok(A.model.sections[0].items.length===before+1,'加经历');
+ const n=A.model.sections.length;[...d.querySelectorAll('#m-edit .mb.del')].find(b=>b.textContent==='删除板块').click();
+ ok(A.model.sections.length===n-1,'删板块');
+ d.getElementById('btn-undo').click();
+ ok(A.model.sections.length===n,'撤回后板块恢复，卡片数 '+d.querySelectorAll('#m-edit .m-card').length);
+ d.querySelector('#m-nav [data-v=preview]').click();
+ ok(d.body.classList.contains('mv-preview'),'预览视图');
+ ok(d.getElementById('r-name').textContent==='张三 x','预览页面姓名 '+d.getElementById('r-name').textContent);
+ ok(/scale\(/.test(d.getElementById('page-wrap').style.transform),'预览缩放 '+d.getElementById('page-wrap').style.transform);
+ d.querySelector('#m-nav [data-v=style]').click();
+ ok(d.getElementById('tab-style').classList.contains('active'),'样式面板');
+ d.querySelector('#m-nav [data-v=tools]').click();
+ ok(d.getElementById('tab-import').classList.contains('active'),'工具面板默认导入');
+
+ d.getElementById('btn-sec-menu').click();
+ ok(d.getElementById('menu-sec').classList.contains('open'),'板块菜单打开');
+ d.getElementById('btn-order').click();
+ ok(!d.getElementById('modal').hidden,'板块顺序弹窗');
+ d.getElementById('modal').hidden=true;
+ d.querySelector('#m-nav [data-v=edit]').click();
+ ok(!d.getElementById('mode-seg'),'已去掉校招／社招切换');
+ process.exit(0);
+},800);

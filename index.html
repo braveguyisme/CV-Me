@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV Me · 简历排版与 AI 改写</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M20 9H38L51 22V48a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7Z%22 fill=%22%23fff%22 stroke=%22%2326241f%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M38 9V22H51Z%22 fill=%22%2358a583%22 stroke=%22%2326241f%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2235%22 r=%222.6%22 fill=%22%2326241f%22/%3E%3Ccircle cx=%2239%22 cy=%2235%22 r=%222.6%22 fill=%22%2326241f%22/%3E%3Cpath d=%22M29.500 43.500H34.500L32 46.500Z%22 fill=%22%2326241f%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="landing" role="dialog" aria-label="欢迎使用 CV Me">
+  <div class="ld-progress"><i></i></div>
+  <nav class="ld-pages" aria-label="页面"><button type="button" data-p="0" aria-label="第 1 页"></button><button type="button" data-p="1" aria-label="第 2 页"></button><button type="button" data-p="2" aria-label="第 3 页"></button><button type="button" data-p="3" aria-label="第 4 页"></button></nav>
+  <nav class="ld-nav">
+    <button class="ld-brand" type="button" title="回到顶部" aria-label="回到顶部"><svg class="ld-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M20 9H38L51 22V48a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7Z" fill="#fff" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 9V22H51Z" fill="#58a583" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="35" r="2.6" fill="#26241f"/><circle cx="39" cy="35" r="2.6" fill="#26241f"/><path d="M29.500 43.500H34.500L32 46.500Z" fill="#26241f"/></svg><span>CV Me</span></button>
+    <button class="ld-cta ld-mini" type="button">立即使用<em>→</em></button>
+  </nav>
+
+  <section class="ld-hero ld-page">
+    <div class="ld-glow g1"></div><div class="ld-glow g2"></div><div class="ld-glow g3"></div><div class="ld-spot"></div>
+    <div class="ld-hero-in">
+      <h1 class="ld-h1"><span class="ld-in" style="--d:1">简历排版，</span><span class="ld-in" style="--d:2"><b class="grad">一页搞定。</b></span></h1>
+      <p class="ld-lead ld-in" style="--d:3">导入旧简历，选一套样式，一页适配，一键统一标点，导出 PDF 或 Word。排版的事，交给 CV Me。</p>
+      <div class="ld-actions ld-in" style="--d:4">
+        <button id="ld-go" class="ld-cta big" type="button"><span>立即使用</span><em>→</em><b class="shine"></b></button>
+        <a class="ld-ghost" href="#ld-story" data-scroll="#ld-story">看看怎么排 <span>↓</span></a>
+      </div>
+      <div class="ld-fan ld-in" style="--d:5" aria-hidden="true">
+        <div class="ld-fx fl" style="--acc:#d98a4b"><div class="ld-sheet clean static"><span class="ld-fold"></span><div class="ld-name"><i></i><i></i></div><i class="bar"></i><i class="ln w80"></i><i class="ln w92"></i><i class="ln w64"></i><i class="bar"></i><i class="ln w86"></i><i class="ln w74"></i><i class="ln w90"></i><i class="bar"></i><i class="ln w70"></i><i class="ln w80"></i></div></div>
+        <div class="ld-fx fr" style="--acc:#8bbf3f"><div class="ld-sheet clean static"><span class="ld-fold"></span><div class="ld-name"><i></i><i></i></div><i class="bar"></i><i class="ln w80"></i><i class="ln w92"></i><i class="ln w64"></i><i class="bar"></i><i class="ln w86"></i><i class="ln w74"></i><i class="ln w90"></i><i class="bar"></i><i class="ln w70"></i><i class="ln w80"></i></div></div>
+        <div class="ld-tilt fc"><div class="ld-sheet hero">
+        <span class="ld-fold"></span>
+        <div class="ld-name"><i></i><i></i></div>
+        <i class="bar" style="--i:0"></i>
+        <i class="ln w74" style="--i:0;--mx:-26px;--my:18px;--mr:-7deg"></i><i class="ln w92" style="--i:1;--mx:30px;--my:-10px;--mr:5deg"></i><i class="ln w58" style="--i:2;--mx:-14px;--my:26px;--mr:9deg"></i>
+        <i class="bar" style="--i:3"></i>
+        <i class="ln w86" style="--i:3;--mx:22px;--my:14px;--mr:-4deg"></i><i class="ln w70" style="--i:4;--mx:-34px;--my:-12px;--mr:6deg"></i><i class="ln w80" style="--i:5;--mx:16px;--my:30px;--mr:-9deg"></i>
+        <i class="bar" style="--i:6"></i>
+        <i class="ln w64" style="--i:6;--mx:-20px;--my:-22px;--mr:4deg"></i><i class="ln w90" style="--i:7;--mx:34px;--my:8px;--mr:-6deg"></i>
+        <span class="ld-scan"></span>
+      </div><span class="ld-chip c1">PDF</span><span class="ld-chip c2">Word</span><span class="ld-chip c3">一页适配</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="ld-pin ld-page" id="ld-story" data-step="1">
+    <i class="ld-snap" style="top:0"></i><i class="ld-snap" style="top:100vh"></i><i class="ld-snap" style="top:200vh"></i>
+    <div class="ld-pin-in">
+      <div class="ld-pin-art" aria-hidden="true">
+        <div class="ld-stage ld-tilt2">
+          <div class="sc sc1">
+            <div class="s1-file f1"><b>PDF</b><span>旧简历.pdf</span><i class="beam"></i></div>
+            <div class="s1-file f2"><b class="w">DOCX</b><span>简历.docx</span></div>
+            <div class="s1-arrow"><i></i><i></i><i></i></div>
+            <div class="s1-panel">
+              <div class="r"><u>姓名</u><i style="width:38%"></i></div>
+              <div class="r"><u>教育</u><i style="width:78%"></i><i style="width:52%"></i></div>
+              <div class="r"><u>实习</u><i style="width:86%"></i><i style="width:64%"></i><i style="width:76%"></i></div>
+              <div class="r"><u>项目</u><i style="width:70%"></i><i style="width:82%"></i></div>
+              <div class="r"><u>技能</u><i style="width:58%"></i></div>
+              <div class="ok">✓ 已识别成结构</div>
+            </div>
+          </div>
+          <div class="sc sc2">
+            <div class="s2-chips"><span class="c a">时间列·绿</span><span class="c b">色块</span><span class="c c">编号</span></div>
+            <div class="s2-ghost"><em>第 2 页</em></div>
+            <div class="s2-page">
+              <div class="body">
+                <div class="nm"><i></i><i></i></div>
+                <i class="bar"></i><i class="ln" style="width:86%"></i><i class="ln" style="width:72%"></i><i class="ln" style="width:80%"></i>
+                <i class="bar"></i><i class="ln" style="width:90%"></i><i class="ln" style="width:68%"></i><i class="ln" style="width:84%"></i>
+                <i class="bar"></i><i class="ln" style="width:76%"></i><i class="ln" style="width:88%"></i><i class="ln" style="width:60%"></i>
+              </div>
+              <span class="fit">1 页</span>
+            </div>
+            <div class="s2-gauge"><em>一页适配</em><div class="tr"><i></i></div><b><s>118%</s><s>100%</s></b></div>
+          </div>
+          <div class="sc sc3">
+            <div class="s3-sheet"><div class="nm"><i></i><i></i></div><i class="bar"></i><i class="ln" style="width:88%"></i><i class="ln" style="width:70%"></i><i class="bar"></i><i class="ln" style="width:82%"></i><i class="ln" style="width:64%"></i></div>
+            <div class="s3-out o1"><b>PDF</b><span>可直接投递</span></div>
+            <div class="s3-out o2"><b>DOCX</b><span>可继续编辑</span></div>
+            <div class="s3-check">✓</div>
+            <div class="s3-log">
+              <div class="l"><span>今天 14:32</span><em>手动保存</em></div>
+              <div class="l"><span>今天 14:27</span><em>自动保存</em></div>
+              <div class="l"><span>今天 14:22</span><em>自动保存</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ld-pin-txt">
+        <p class="ld-eyebrow"><i></i>三步排好</p>
+        <div class="ld-steps">
+          <div class="ld-step s1"><h2>导入旧简历，<br>乱的也能认。</h2><p>拖进 PDF 或 Word，或者直接粘贴文字。标题、时间、要点自动拆成结构，识别不准的地方当场改。</p></div>
+          <div class="ld-step s2"><h2>选样式，<br>一页排整齐。</h2><p>14 套样式随时换，主题色随手调；一页适配自动算字号和间距，让内容正好铺满一页；一键统一中文标点和格式。</p></div>
+          <div class="ld-step s3"><h2>导出，<br>直接投递。</h2><p>导出 PDF 或 Word，也能复制成纯文本填网申表单。每次保存都有记录，随时能找回。</p></div>
+        </div>
+        <div class="ld-stepnav">
+          <button type="button" class="sn prev" aria-label="上一步">←</button>
+          <div class="ld-dots"><button type="button" data-k="1" aria-label="第 1 步"></button><button type="button" data-k="2" aria-label="第 2 步"></button><button type="button" data-k="3" aria-label="第 3 步"></button></div>
+          <button type="button" class="sn next" aria-label="下一步">下一步 →</button>
+          <span class="sn-hint">点按钮或用触控板滑动都能换</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-feats ld-page">
+    <p class="ld-eyebrow rv"><i></i>能做什么</p>
+    <h2 class="ld-h2 rv">把投简历前的杂事，<br>一次做完。</h2>
+    <div class="ld-bento">
+      <article class="card wide rv" style="--d:0"><h3>一页适配</h3><p>太满就压缩，太空就放开，字号、行距、间距自动算，让内容正好铺满一页。</p></article>
+      <article class="card rv" style="--d:1"><h3>14 套样式</h3><p>时间列、简约、色块、编号分区，主题色随手换。</p></article>
+      <article class="card rv" style="--d:2"><h3>一键整理</h3><p>统一中文标点，去掉多余符号和空格。</p></article>
+      <article class="card rv" style="--d:3"><h3>体检</h3><p>查空话、格式问题和篇幅。</p></article>
+      <article class="card wide rv" style="--d:4"><h3>旧简历也能导入</h3><p>PDF、Word、Markdown、粘贴文字都能读，识别不准的地方当场改。</p><div class="mini-tags"><span>PDF</span><span>Word</span><span>Markdown</span><span>粘贴</span></div></article>
+      <article class="card rv" style="--d:5"><h3>修改记录</h3><p>每次保存都写明改了哪里，可以恢复。</p></article>
+    </div>
+  </section>
+
+
+  <section class="ld-end ld-page">
+    <div class="ld-glow g3"></div>
+    <h2 class="ld-h2 big rv">准备好了，<br><span class="grad">现在就开始。</span></h2>
+    <button class="ld-cta big rv" type="button" style="--d:2"><span>立即使用</span><em>→</em><b class="shine"></b></button>
+    <p class="ld-foot rv" style="--d:3">CV Me · 雷小GO　简历只保存在你自己的浏览器里</p>
+  </section>
+</div>
+<div id="app">
+  <header id="topbar">
+    <div class="brand" id="app-brand" role="button" tabindex="0" title="回到起始页"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M20 9H38L51 22V48a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7Z" fill="#fff" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 9V22H51Z" fill="#58a583" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="35" r="2.6" fill="#26241f"/><circle cx="39" cy="35" r="2.6" fill="#26241f"/><path d="M29.500 43.500H34.500L32 46.500Z" fill="#26241f"/></svg><span>CV Me</span></div>
+    <div class="menu" id="ver-menu-wrap" data-feat="nav-files">
+    </div>
+    <span class="sep"></span>
+    <button id="btn-undo" class="btn icon" title="撤回 (Ctrl+Z)" disabled>↶</button>
+    <button id="btn-redo" class="btn icon" title="重做 (Ctrl+Shift+Z)" disabled>↷</button>
+    <button id="btn-save" class="btn" title="保存（Ctrl／⌘+S）；另外每 5 分钟自动保存一次"><i class="ic ic-save"></i>保存</button>
+    <span class="sep"></span>
+    <div class="fmt" title="先在简历里选中文字">
+      <button id="btn-bold" class="btn icon" title="加粗（先选中文字）"><b>B</b></button>
+      <button id="btn-italic" class="btn icon" title="斜体"><i>I</i></button>
+      <button id="btn-link" class="btn icon" title="链接">↗</button>
+      <button id="btn-size-down" class="btn icon" title="选区字号 -0.5pt">A-</button>
+      <button id="btn-size-up" class="btn icon" title="选区字号 +0.5pt">A+</button>
+      <button id="btn-clear" class="btn icon" title="清除选区格式">⌫</button>
+    </div>
+    <span class="sep"></span>
+    <div class="menu" id="sec-menu-wrap">
+      <button id="btn-sec-menu" class="btn" title="新增板块、调整顺序等">板块 ▾</button>
+      <div class="pop" id="menu-sec">
+        <div class="pm-h">添加</div>
+        <button id="btn-add-section"><i class="ic ic-plus"></i>新增板块</button>
+        <button id="btn-add-links" data-feat="links"><i class="ic ic-link"></i>作品与链接</button>
+        <div class="pop-sep"></div>
+        <div class="pm-h">排序</div>
+        <button id="btn-order" data-feat="order"><i class="ic ic-sort"></i>调整板块顺序</button>
+        <button id="btn-strength" data-feat="strength"><i class="ic ic-sparkle"></i>先选强项，自动排板块</button>
+        <div class="pop-sep"></div>
+        <div class="pm-h">整理</div>
+        <button id="btn-tidy-menu" title="把中英文标点混用、要点开头带 * - 之类符号、多余空格一次整理好"><i class="ic ic-sparkle"></i>一键整理格式</button>
+        <button id="btn-split-role" title="名称后面带的职位或简介（如：项目名 ｜ 产品项目，或 项目名（网址） 产品项目），自动拆到「职位」栏，显示在名称和日期之间"><i class="ic ic-split"></i>拆分名称里的职位／简介</button>
+        <button id="btn-role-skills" data-feat="roleskills" title="选一个岗位类型，按常见分类列好技能条目"><i class="ic ic-wrench"></i>按岗位类型整理技能</button>
+      </div>
+    </div>
+    <button id="btn-fit" class="btn" title="自动调整字号、行距和间距，让内容正好铺满一页：太多就压缩，太少就放开"><i class="ic ic-ruler"></i>一页适配</button>
+    <span class="spacer"></span>
+    <span id="status" class="status">—</span>
+    <button id="btn-feedback" class="btn" data-feat="feedback" title="提意见、报问题">反馈</button>
+    <div class="menu">
+      <button class="btn primary" data-menu="export">导出 ▾</button>
+      <div class="pop" id="menu-export">
+        <button id="ex-pdf"><i class="ic ic-doc"></i>PDF（浏览器打印）</button>
+        <button id="ex-doc"><i class="ic ic-note"></i>Word（.docx）</button>
+        <button id="ex-txt"><i class="ic ic-clip"></i>纯文本（网申粘贴用）</button>
+        <button id="ex-form" data-feat="form">网申逐栏复制</button>
+        <button id="ex-md"><i class="ic ic-code"></i>Markdown</button>
+        <button id="ex-json"><i class="ic ic-json"></i>JSON</button>
+        <button id="ex-prep" data-feat="notes">面试准备稿（含批注）</button>
+        <button id="ex-all"><i class="ic ic-save"></i>一键导出全部数据（备份）</button>
+        <button id="ex-share" data-feat="share">觉得好用？转发给朋友</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <button data-tab="import"><i class="ic ic-import"></i>导入</button>
+    <button data-tab="style"><i class="ic ic-palette"></i>样式</button>
+    <button data-tab="check" data-feat="nav-check"><i class="ic ic-check"></i>检查</button>
+    <button data-tab="files" data-feat="nav-files"><i class="ic ic-history"></i>记录</button>
+    <span class="gap"></span>
+    <button data-tab="settings"><i class="ic ic-settings"></i>设置</button>
+    <button data-tab="about"><i class="ico-logo"><svg class="logo-n" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><path d="M20 9H38L51 22V48a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7Z" fill="#fff" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 9V22H51Z" fill="#58a583" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="35" r="2.6" fill="#26241f"/><circle cx="39" cy="35" r="2.6" fill="#26241f"/><path d="M29.500 43.500H34.500L32 46.500Z" fill="#26241f"/></svg></i>关于作者</button>
+  </nav>
+
+  <aside id="left">
+    <!-- 起始页：没有打开任何功能时显示；点侧边栏按钮展开对应内容，再点一次同一个按钮就收起并回到这里 -->
+    <section class="tabpane active" id="tab-home">
+      <div class="home">
+        <h2 class="home-t">CV Me</h2>
+        <p class="home-s">一个简历排版工具：导入旧简历、选样式、一页适配、导出 PDF 或 Word。你的简历只保存在自己的浏览器中，不上传至网络。</p>
+        <ul class="how-list home-list">
+          <li><b>数据在本地</b><span>内容只保存在当前浏览器。更换电脑或清理浏览器数据前，请先在「设置」中导出备份。</span></li>
+        </ul>
+        <p class="home-go home-clear">在公用电脑上使用？用完后到「设置 › 清除本机数据」，一键清除，下次打开不会留下你的简历。</p>
+        <p class="home-go">点击左侧按钮开始。再点一次同一个按钮，会收起内容并回到这里。</p>
+        <p class="home-go"><a href="#" id="btn-intro" class="home-link">回看介绍页</a></p>
+      </div>
+    </section>
+
+    <!-- 导入 -->
+    <section class="tabpane" id="tab-import">
+      <div class="pane-hd"><h2 class="pt">导入</h2><div class="pane-tools"><button type="button" data-fold="open">全部展开</button><button type="button" data-fold="close">全部收起</button></div></div>
+      <p class="lead">可导入已有简历后继续修改；没有简历，可从空白开始，或先载入示例。</p>
+      <p class="legend"><span><i class="lg lg-do"></i>绿色框：需要你操作</span><span><i class="lg lg-note"></i>灰色文字：说明</span></p>
+
+      <details class="fold" data-k="import-file">
+        <summary><span class="ft"><b><i class="ic ic-import"></i>导入已有简历</b><em>支持 PDF、Word、Markdown、JSON，或粘贴文字</em></span></summary>
+        <div class="fb">
+          <p class="expl">导入后会先显示识别结果，核对无误再确认。</p>
+          <div class="todo">
+            <div id="dropzone" class="dropzone">
+              <div><b>点击选择文件，或拖到这里</b><br>PDF / Word / Markdown / JSON</div>
+              <input type="file" id="file-input" accept=".pdf,.docx,.md,.markdown,.txt,.json" hidden>
+            </div>
+            <p class="sub-t">或粘贴简历文字 / Markdown</p>
+            <textarea id="paste-text" rows="5" placeholder="粘贴简历文字或 Markdown"></textarea>
+            <div class="acts"><button id="btn-paste-import" class="act p"><b><i class="ic ic-import"></i>导入粘贴内容</b></button></div>
+          </div>
+          <details class="subfold">
+            <summary><b>用 Markdown 导入</b><em>识别不准或格式很乱时，让你自己的 AI 先整理成标准格式</em></summary>
+            <div class="subfold-b">
+          <ol class="expl">
+            <li>选一个最接近你的场景，点下面的按钮复制提示词。</li>
+            <li>发给任意 AI（ChatGPT、Claude、豆包、Kimi、DeepSeek 等）：有简历就把原文贴在最后；没有简历就用「让 AI 采访我」。</li>
+            <li>把 AI 回复的 Markdown 粘贴到上面的文本框，点「导入粘贴内容」。</li>
+          </ol>
+          <div class="todo">
+            <label class="ctl"><span>场景</span><select id="md-scene"></select></label>
+            <p class="expl" id="md-scene-desc"></p>
+            <div class="acts two">
+              <button id="btn-md-prompt-zh" class="act"><b>复制整理提示词</b><span>已有简历：连原文发给 AI</span></button>
+              <button id="btn-md-interview" class="act"><b>复制采访提示词</b><span>没有简历：AI 一问一答帮你写</span></button>
+              <button id="btn-md-template" class="act"><b>下载模板</b><span>自己照着填，再导入</span></button>
+              <button id="btn-md-show" class="act"><b>预览模板</b><span>弹窗里看，可复制</span></button>
+            </div>
+          </div>
+        </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="fold" data-k="import-new">
+        <summary><span class="ft"><b><i class="ic ic-leaf"></i>没有简历</b><em>从空白开始，或载入示例参考</em></span></summary>
+        <div class="fb">
+          <div class="todo">
+            <div class="acts two">
+              <button id="btn-blank" class="act"><b><i class="ic ic-doc"></i>空白简历</b><span>从头填写</span></button>
+              <button id="btn-sample" class="act"><b><i class="ic ic-sparkle"></i>载入示例</b><span>先看效果</span></button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 样式 -->
+    <section class="tabpane" id="tab-style">
+      <div class="pane-hd"><h2 class="pt">样式</h2><div class="pane-tools"><button type="button" data-fold="open">全部展开</button><button type="button" data-fold="close">全部收起</button></div></div>
+      <p class="lead">选定样式后再微调。内容放不进一页，或页面偏空，点顶栏的「一页适配」。</p>
+
+      <details class="fold" data-k="style-gallery">
+        <summary><span class="ft"><b><i class="ic ic-image"></i>样式库</b><em>按风格分类，每类先推荐一套</em></span></summary>
+        <div class="fb">
+          <p class="expl">点「更多」可查看同一风格下的其他样式。</p>
+          <div id="gallery"></div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="style-accent">
+        <summary><span class="ft"><b><i class="ic ic-palette"></i>主题色</b><em>标题线、色块与强调色</em></span></summary>
+        <div class="fb"><div id="accent-row" class="accent-row"></div></div>
+      </details>
+
+      <details class="fold" data-k="style-photo">
+        <summary><span class="ft"><b><i class="ic ic-camera"></i>证件照</b><em>上传、裁剪与大小</em></span></summary>
+        <div class="fb">
+          <p class="expl">未上传时，简历右上角会显示虚线占位框（仅编辑时可见，打印和导出都没有）。点击占位框也可直接上传。</p>
+          <div class="todo">
+            <div class="row wrap">
+              <button id="btn-photo" class="btn primary">上传</button>
+              <button id="btn-photo-crop" class="btn">裁剪</button>
+              <button id="btn-photo-del" class="btn">删除</button>
+              <input type="file" id="photo-input" accept="image/*" hidden>
+            </div>
+            <label class="ctl"><span>照片大小 <output id="o-ps"></output></span><input type="range" id="r-ps" min="50" max="160" step="5"></label>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="style-size">
+        <summary><span class="ft"><b><i class="ic ic-type"></i>字号与疏密</b><em>字号、页边距</em></span></summary>
+        <div class="fb">
+          <div class="row">
+            <button class="btn sm" data-density="compact">紧凑</button>
+            <button class="btn sm" data-density="std">标准</button>
+            <button class="btn sm" data-density="loose">宽松</button>
+          </div>
+          <label class="ctl"><span>正文字号 <output id="o-fs"></output></span><input type="range" id="r-fs" min="8" max="12" step="0.1"></label>
+          <label class="ctl"><span>页边距 <output id="o-mg"></output></span><input type="range" id="r-mg" min="8" max="26" step="0.5"></label>
+        </div>
+      </details>
+
+      <details class="fold" data-k="style-links">
+        <summary><span class="ft"><b><i class="ic ic-layout"></i>板块与链接</b><em>标题样式、序号、项目符号、链接显示</em></span></summary>
+        <div class="fb">
+          <div data-dim="title"></div><div data-dim="num"></div><div data-dim="sep"></div><div data-dim="bullet"></div><div data-dim="url"></div>
+          <ul class="expl">
+            <li><b>添加链接：</b>选中简历中的文字，点顶栏的 ↗；或将鼠标移到某段经历上，点左侧「链」。</li>
+            <li><b>打开链接：</b>编辑时按住 Ctrl（Mac 为 ⌘）点击；导出 PDF 后可直接点击跳转。</li>
+            <li><b>纸质简历：</b>将「链接显示」设为「文字后括号附网址」，链接后会附上网址（PDF、Word 均生效）。只想让某一条这样，点击该链接，在弹出的气泡中单独设置。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold" data-k="style-indent">
+        <summary><span class="ft"><b><i class="ic ic-indent"></i>缩进</b><em>经历与要点的缩进</em></span></summary>
+        <div class="fb">
+          <p class="expl">滑块为 0 表示不缩进。</p>
+          <div data-dim="indent"></div>
+          <label class="ctl"><span>经历整体缩进 <output id="o-i1"></output></span><input type="range" id="r-i1" min="0" max="14" step="0.5"></label>
+          <label class="ctl"><span>要点再缩进 <output id="o-i2"></output></span><input type="range" id="r-i2" min="0" max="14" step="0.5"></label>
+        </div>
+      </details>
+
+      <details class="fold" data-feat="boldlead" data-k="style-bold">
+        <summary><span class="ft"><b><i class="ic ic-pen"></i>要点加粗</b><em>概括部分一键加粗或取消</em></span></summary>
+        <div class="fb">
+          <p class="expl">把「概括：详细描述」形式的要点，冒号前的概括部分加粗或取消。对整份简历生效，可撤回。只改个别文字：选中后点顶栏的 B。</p>
+          <div class="todo">
+            <div class="acts two">
+              <button id="btn-bold-lead" class="act"><b><i class="ic ic-pen"></i>概括加粗（开／关）</b><span>再点一次取消；冒号前不超过 14 字</span></button>
+            </div>
+            <div class="acts two">
+              <button id="btn-bold-num" class="act"><b><i class="ic ic-hash"></i>数字加粗（开／关）</b><span>成果数字；再点一次取消</span></button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="style-more">
+        <summary><span class="ft"><b><i class="ic ic-wrench"></i>其他细节</b><em>字体、抬头、日期位置、行距、间距等</em></span></summary>
+        <div class="fb"><div id="dims"></div>
+          <label class="ctl"><span>行高 <output id="o-lh"></output></span><input type="range" id="r-lh" min="1.15" max="1.9" step="0.01"></label>
+          <label class="ctl"><span>板块间距 <output id="o-sg"></output></span><input type="range" id="r-sg" min="1" max="9" step="0.5"></label>
+          <label class="ctl"><span>条目间距 <output id="o-ig"></output></span><input type="range" id="r-ig" min="0" max="6" step="0.5"></label>
+          <label class="ctl"><span>姓名字号 <output id="o-ns"></output></span><input type="range" id="r-ns" min="16" max="34" step="1"></label></div>
+      </details>
+    </section>
+
+    <!-- 检查 -->
+    <section class="tabpane" id="tab-check">
+      <div class="pane-hd"><h2 class="pt">检查</h2><div class="pane-tools"><button type="button" data-fold="open">全部展开</button><button type="button" data-fold="close">全部收起</button></div></div>
+      <p class="lead">投递前自查简历，以及对照岗位描述看看缺什么。这些功能都在本地运行，不上传内容。</p>
+
+      <details class="fold" data-k="check-self">
+        <summary><span class="ft"><b><i class="ic ic-pulse"></i>自查简历</b><em>体检、一键整理格式</em></span></summary>
+        <div class="fb">
+          <div class="todo">
+            <div class="acts two">
+              <button id="btn-check" class="act" data-feat="check"><b><i class="ic ic-pulse"></i>体检</b><span>常见问题、空话、篇幅</span></button>
+              <button id="btn-tidy" class="act"><b><i class="ic ic-sparkle"></i>一键整理格式</b><span>中文标点、多余符号、空格</span></button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="check-job">
+        <summary><span class="ft"><b><i class="ic ic-target"></i>对照岗位</b><em>粘贴岗位描述，看关键词覆盖</em></span></summary>
+        <div class="fb">
+          <p class="expl">在招聘网站复制「岗位职责」和「任职要求」，整段粘贴到下方。</p>
+          <div class="todo"><textarea id="jd-text" rows="7" placeholder="粘贴岗位描述（职责 + 要求）"></textarea></div>
+          <div class="todo">
+            <div class="acts two">
+              <button id="btn-kw" class="act" data-feat="kw"><b><i class="ic ic-search"></i>分析关键词</b><span>查看简历覆盖了多少</span></button>
+            </div>
+          </div>
+          <div id="kw-box" hidden></div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="check-notes">
+        <summary><span class="ft"><b><i class="ic ic-mic"></i>面试批注</b><em>每段经历旁写面试怎么讲，不进简历</em></span></summary>
+        <div class="fb">
+          <p class="expl">在简历右侧为每段经历写讲述稿，可分点分段。只有你自己看得到，不会出现在导出的简历里。</p>
+          <div class="todo"><div class="acts"><button id="btn-notes" class="act" data-feat="notes"><b><i class="ic ic-mic"></i>显示 / 隐藏面试批注</b></button></div></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 版本 -->
+    <section class="tabpane" id="tab-files">
+      <div class="pane-hd"><h2 class="pt">记录</h2><div class="pane-tools"><button type="button" data-fold="open">全部展开</button><button type="button" data-fold="close">全部收起</button></div></div>
+      <p class="lead">每次保存都会留下一条记录，可以查看改了什么，也能随时恢复。</p>
+      <details class="fold" data-k="files-hist">
+        <summary><span class="ft"><b><i class="ic ic-history"></i>修改记录</b><em>点「保存」或每 5 分钟自动记一条，只留最近 5 条</em></span></summary>
+        <div class="fb">
+          <p class="expl">只有两种时候会记一条：你点顶栏「保存」，或每隔 5 分钟自动保存一次（内容没变化就不记）。每条都能查看具体改了哪些字。最多保留最近 5 条，更早的自动覆盖；你手动保存的优先保留。正在编辑的内容另外暂存在浏览器里，刷新页面不会丢。</p>
+          <ul id="hist-list" class="ver-list"></ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 设置 -->
+    <section class="tabpane" id="tab-settings">
+      <div class="pane-hd"><h2 class="pt">设置</h2><div class="pane-tools"><button type="button" data-fold="open">全部展开</button><button type="button" data-fold="close">全部收起</button></div></div>
+      <p class="lead">管理界面显示、帮助与数据。</p>
+
+      <details class="fold" data-k="set-feat">
+        <summary><span class="ft"><b><i class="ic ic-eye"></i>显示哪些功能</b><em>隐藏用不到的功能，随时可恢复</em></span></summary>
+        <div class="fb"><div id="feat-list" class="feat-list"></div></div>
+      </details>
+
+      <details class="fold" data-k="set-help">
+        <summary><span class="ft"><b><i class="ic ic-bulb"></i>帮助</b><em>功能说明书、新手指引、提示开关</em></span></summary>
+        <div class="fb">
+          <div class="todo"><div class="acts">
+            <button id="btn-manual" class="act"><b><i class="ic ic-book"></i>功能说明书</b><span>每个功能的用途与用法，可搜索</span></button>
+            <button id="btn-guide" class="act"><b><i class="ic ic-compass"></i>重新查看新手指引</b></button>
+          </div></div>
+          <label class="check"><input type="checkbox" id="chk-how" checked> 每页顶部显示「本页怎么用」</label>
+          <label class="check"><input type="checkbox" id="chk-qm" checked> 按钮旁显示「?」说明</label>
+          <label class="check"><input type="checkbox" id="chk-excheck" checked> 导出前核对联系方式和文件名</label>
+          <label class="check"><input type="checkbox" id="chk-nudge" checked> 导出后显示「转发给朋友」的小提示</label>
+        </div>
+      </details>
+
+      <details class="fold" data-k="set-data">
+        <summary><span class="ft"><b><i class="ic ic-save"></i>数据备份</b><em>导出全部数据，或从备份恢复</em></span></summary>
+        <div class="fb">
+          <p class="expl">所有内容保存在当前浏览器中：关闭再打开，简历、样式和停留的页面都还在。清理浏览器数据或更换电脑会丢失，建议定期导出备份。备份包含简历、各个版本和修改记录。</p>
+          <div class="todo"><div class="acts two">
+            <button id="btn-backup" class="act"><b><i class="ic ic-save"></i>导出全部数据</b></button>
+            <button id="btn-restore" class="act"><b><i class="ic ic-restore"></i>从备份恢复</b></button>
+          </div></div>
+          <input type="file" id="restore-input" accept=".json,application/json" hidden>
+        </div>
+      </details>
+
+      <details class="fold" data-k="set-clear">
+        <summary><span class="ft"><b><i class="ic ic-trash"></i>清除本机数据</b><em>在公用电脑上用完之后，一键清除</em></span></summary>
+        <div class="fb">
+          <p class="expl">会清除这个浏览器里保存的全部内容：当前简历、修改记录、证件照和界面设置。清除后，下次打开网页是全新的空白状态，不会再出现你的简历。</p>
+          <p class="expl"><b>清除后无法恢复。</b>如果还需要这些内容，请先点上方「数据备份」导出。</p>
+          <div class="todo"><div class="acts"><button id="btn-clear-all" class="act"><b><i class="ic ic-trash"></i>清除本机数据…</b><span>需要连续确认两次</span></button></div></div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="set-privacy">
+        <summary><span class="ft"><b><i class="ic ic-lock"></i>隐私</b><em>数据存在哪里</em></span></summary>
+        <div class="fb">
+          <div class="privacy-card">简历内容只在本地浏览器中处理，不上传服务器，网站也不做访问统计。使用「复制给别的 AI」时，简历文字会发给你自己选择的 AI。</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 关于作者 -->
+    <section class="tabpane" id="tab-about">
+      <div class="pane-hd"><h2 class="pt">关于作者</h2><div class="pane-tools"><button type="button" data-fold="open">全部展开</button><button type="button" data-fold="close">全部收起</button></div></div>
+      <p class="lead">CV Me 是个人开发的简历工具。</p>
+
+      <details class="fold" data-k="about-author" id="about-author">
+        <summary><span class="ft"><b><svg class="logo-s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M20 9H38L51 22V48a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7Z" fill="#fff" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 9V22H51Z" fill="#58a583" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="35" r="2.6" fill="#26241f"/><circle cx="39" cy="35" r="2.6" fill="#26241f"/><path d="M29.500 43.500H34.500L32 46.500Z" fill="#26241f"/></svg>作者</b><em>简介与联系方式</em></span></summary>
+        <div class="fb">
+          <div class="au-logo"><svg class="logo-l" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M20 9H38L51 22V48a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7Z" fill="#fff" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 9V22H51Z" fill="#58a583" stroke="#26241f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="35" r="2.6" fill="#26241f"/><circle cx="39" cy="35" r="2.6" fill="#26241f"/><path d="M29.500 43.500H34.500L32 46.500Z" fill="#26241f"/></svg></div>
+          <p class="expl" id="au-name"></p>
+          <p class="expl" id="au-intro"></p>
+          <div class="todo" id="au-mail-box"><div class="row"><span class="au-mail" id="au-mail"></span><button id="btn-copy-mail" class="btn sm">复制邮箱</button></div></div>
+          <p class="expl">使用中的问题和建议，也可以直接用下面的「反馈与建议」提交。</p>
+        </div>
+      </details>
+
+      <details class="fold" data-k="about-support">
+        <summary><span class="ft"><b><i class="ic ic-coffee"></i>支持作者</b><em>转发给朋友，或自愿赞赏</em></span></summary>
+        <div class="fb">
+          <p class="expl">觉得好用，转发给需要的朋友就是最大的支持；赞赏随缘。</p>
+          <div class="todo"><div class="acts">
+            <button id="btn-share" class="act" data-feat="share"><b><i class="ic ic-send"></i>转发给朋友</b><span>复制一段介绍和网址，或直接用系统分享</span></button>
+            <button id="btn-donate" class="act" hidden><b><i class="ic ic-coffee"></i>请作者喝杯咖啡</b><span>随缘，不扫也没关系</span></button>
+          </div></div>
+        </div>
+      </details>
+
+      <details class="fold" data-k="about-feedback">
+        <summary><span class="ft"><b><i class="ic ic-chat"></i>反馈与建议</b><em>遇到的问题、想要的功能</em></span></summary>
+        <div class="fb">
+          <p class="expl">哪里不顺手、哪里看不懂、想要什么功能，都可以写下来，作者会逐条查看。</p>
+          <div class="todo"><div class="acts"><button id="btn-feedback2" class="act" data-feat="feedback"><b><i class="ic ic-chat"></i>提意见 / 报问题</b></button></div></div>
+        </div>
+      </details>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <div id="page-wrap">
+      <article id="page" class="rpage">
+        <div id="page-guides"></div>
+        <header class="r-head">
+          <div class="r-headinfo">
+            <h1 id="r-name" class="r-name" data-ph="姓名" contenteditable="true"></h1>
+            <div id="r-contact" class="r-contact"></div>
+          </div>
+          <div id="r-photo" class="r-photo"></div>
+        </header>
+        <div id="r-tags" class="r-tags" contenteditable="true" spellcheck="false" data-ph="能力标签（3–5 个，如：用户研究 ｜ 数据分析 ｜ 需求拆解）"></div>
+        <div id="r-sections"></div>
+      </article>
+      <div id="notes-col" hidden></div>
+    </div>
+  </main>
+</div>
+<div id="guide" hidden></div>
+<form name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="feedback">
+  <input name="bot-field"><input name="type"><textarea name="message"></textarea><input name="contact"><textarea name="env"></textarea>
+</form>
+<div id="toast"></div>
+<div id="busy" hidden></div>
+<div id="modal" hidden><div class="modal-box" id="modal-box"><div id="modal-body"></div><div class="row end" id="modal-actions"></div></div></div>
+
+<script src="config.js"></script>
+<script src="landing.js"></script>
+<script src="core.js"></script>
+<script src="styles.js"></script>
+<script src="docx.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="coach.js"></script>
+<script src="ui.js"></script>
+<script src="mobile.js"></script>
+</body>
+</html>
