@@ -3,7 +3,7 @@ const dir=__dirname + '/../';
 let html=fs.readFileSync(dir+'index.html','utf8').replace(/<link rel="stylesheet" href="style.css">/,'');
 html=html.replace(/<script src="([^"]+)"><\/script>/g,(m,f)=>'<script>'+fs.readFileSync(dir+f,'utf8').replace(/<\/script/g,'<\\/script')+'</script>');
 let sent=null,fail=false,copied=null;
-const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://cvme666.netlify.app/',beforeParse(w){w.matchMedia=q=>({matches:false,addEventListener(){},addListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.fetch=async(u,o)=>{if(fail)throw new Error('net');sent={u,o};return{ok:true};};Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{copied=t;}}});}});
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://braveguyisme.github.io/CV-Me/',beforeParse(w){w.matchMedia=q=>({matches:false,addEventListener(){},addListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.fetch=async(u,o)=>{if(fail)throw new Error('net');sent={u,o};return{ok:true};};Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{copied=t;}}});}});
 const w=dom.window,d=w.document;w.addEventListener('error',e=>console.log('ERR',e.message));
 const ok=(c,m)=>console.log(c?'PASS':'FAIL',m);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{await sleep(500);

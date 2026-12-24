@@ -50,7 +50,7 @@ const flat = m => [T(m.name), ...m.contact.map(T), ...m.sections.flatMap(s => [T
   let html = fs.readFileSync(dir + 'index.html', 'utf8').replace(/<link rel="stylesheet" href="style.css">/, '');
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (mm, f) => '<script>' + fs.readFileSync(dir + f, 'utf8').replace(/<\/script/g, '<\\/script') + '</script>');
   const saved = [];
-  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://cvme666.netlify.app/', beforeParse(w) {
+  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://braveguyisme.github.io/CV-Me/', beforeParse(w) {
     w.matchMedia = q => ({ matches: false, addEventListener() {}, addListener() {} }); w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = function () {};
     w.URL.createObjectURL = b => { saved.push(b); return 'blob:' + saved.length; }; w.URL.revokeObjectURL = () => {};
     w.HTMLAnchorElement.prototype.click = function () { saved[saved.length - 1].__name = this.download; };
@@ -65,7 +65,7 @@ const flat = m => [T(m.name), ...m.contact.map(T), ...m.sections.flatMap(s => [T
   { const b = saved[saved.length - 1], t = await text(b);
     ok(b.__name === '林小满.doc' || /\.doc$/.test(b.__name || ''), '.doc 兜底：文件名 ' + b.__name);
     ok(!/data-ph|class="bar"|contenteditable/.test(t), '.doc：没有编辑器残留');
-    ok(/林小满/.test(t) && /北京大学/.test(t) && /cvme666\.netlify\.app/.test(t), '.doc：姓名、内容、括号网址都在');
+    ok(/林小满/.test(t) && /北京大学/.test(t) && /braveguyisme\.github\.io\/CV-Me/.test(t), '.doc：姓名、内容、括号网址都在');
     ok(/<table/.test(t) && /text-align:\s*right/.test(t), '.doc：日期右对齐（用表格实现）'); }
   doc.getElementById('ex-md').click(); { const b = saved[saved.length - 1]; ok(/\.md$/.test(b.__name) && (await text(b)).startsWith('---'), 'md 按钮：文件名 ' + b.__name); }
   doc.getElementById('ex-txt').click(); { const b = saved[saved.length - 1]; ok(/\.txt$/.test(b.__name) && (await text(b)).includes('林小满'), 'txt 按钮：文件名 ' + b.__name); }

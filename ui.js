@@ -209,7 +209,7 @@
   $('#btn-clear-all').onclick = openClearAll;
 
   /* ---------- 转发给朋友 / 赞赏 ---------- */
-  const SITE = 'https://cvme666.netlify.app/';
+  const SITE = 'https://braveguyisme.github.io/CV-Me/';
   const shareUrl = () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE);
   const shareText = () => `推荐一个简历排版工具 CV Me：简历只保存在你自己的浏览器里，导出 PDF／Word 就能用。可以导入旧简历、选样式、一页适配，还能自查和对照岗位。\n${shareUrl()}`;
   let donateOk = false;

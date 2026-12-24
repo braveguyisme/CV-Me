@@ -73,7 +73,7 @@ ok(!S.DIMS.paper, '样式里已经没有纸张大小（英文简历已删除）'
   let html = fs.readFileSync(dir + 'index.html', 'utf8').replace(/<link rel="stylesheet" href="style.css">/, '');
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (mm, f) => '<script>' + fs.readFileSync(dir + f, 'utf8').replace(/<\/script/g, '<\\/script') + '</script>');
   const clip = { t: '' };
-  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://cvme666.netlify.app/', beforeParse(w) {
+  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://braveguyisme.github.io/CV-Me/', beforeParse(w) {
     w.matchMedia = q => ({ matches: false, addEventListener() {}, addListener() {} }); w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = function () {};
     w.__cvmeRealClicks = true; Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async t => { clip.t = t; } } }); } });
   const w = dom.window, d = w.document, A = w.App; await sleep(1500);

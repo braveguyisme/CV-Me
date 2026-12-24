@@ -60,7 +60,7 @@ const MD = fs.readFileSync(dir + 'tests/导出样例.md', 'utf8');
   /* ---------- 三、界面 ---------- */
   let html = fs.readFileSync(dir + 'index.html', 'utf8').replace(/<link rel="stylesheet" href="style.css">/, '');
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (mm, f) => '<script>' + fs.readFileSync(dir + f, 'utf8').replace(/<\/script/g, '<\\/script') + '</script>');
-  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://cvme666.netlify.app/', beforeParse(w) {
+  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://braveguyisme.github.io/CV-Me/', beforeParse(w) {
     w.matchMedia = q => ({ matches: false, addEventListener() {}, addListener() {} }); w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = function () {};
     w.print = () => { w.__printed = (w.__printed || 0) + 1; w.__printTitle = w.document.title; }; w.__cvmeRealClicks = true;
     Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async () => {} } }); } });

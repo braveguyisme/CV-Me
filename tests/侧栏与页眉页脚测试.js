@@ -13,7 +13,7 @@ function build(withHF) {
   I.push(it('华东财经大学（211）', CX, 702, 10, 120), it('｜', 245, 702), it('法学本科', 258, 702, 10, 40), it('2018.09–2022.06', 462, 702, 10, 78), it('– 211 高校；某省高级人民法院民二庭实习。', CX, 688, 10, 300));
   sec(660, '02', '实习经历', [[['星河智能', CX, 10, 40], ['｜', 160, 10, 10], ['AI 产品实习生', 175, 10, 70], ['2026.10–2026.11', 462, 10, 78]], [['– 审查流程产品化：围绕立项审查、分类审查等法律业务流程，梳理任务环节与审查要求。', CX, 10, 420]]]);
   I.push(it('– RAG 流程设计：参与法律垂直场景 RAG 流程设计。', CX, 632, 10, 330));
-  if (withHF) I.push(it('https://cvme666.netlify.app', LX, 20, 8), it('1/1', 540, 20, 8));
+  if (withHF) I.push(it('https://braveguyisme.github.io/CV-Me', LX, 20, 8), it('1/1', 540, 20, 8));
   return I;
 }
 for (const hf of [false, true]) {
@@ -22,7 +22,7 @@ for (const hf of [false, true]) {
   ok(m.sections.map(s => T(s.title)).join(',') === '教育背景,实习经历', '识别出 2 个板块：' + m.sections.map(s => T(s.title)).join(',') + tag);
   ok(m.sections[0].items.length === 2 && T(m.sections[0].items[0].title) === '北京大学' && T(m.sections[0].items[0].role) === '法学硕士' && T(m.sections[0].items[0].date).includes('2026.09'), '教育：名称、职位、日期各归各位' + tag);
   ok(m.sections[0].items[0].bullets.length === 1 && m.sections[1].items[0].bullets.length === 2 && T(m.sections[1].items[0].title) === '星河智能', '要点归到对应经历下' + tag);
-  ok(!/01|02|10:50|netlify|1\/1/.test(text.replace(/2026\.10|2018|2022|2026/g, '')), '序号、页眉页脚都没混进内容' + tag);
+  ok(!/01|02|10:50|github|1\/1/.test(text.replace(/2026\.10|2018|2022|2026/g, '')), '序号、页眉页脚都没混进内容' + tag);
   ok(T(m.name) === '林小满', '姓名正确' + tag);
 }
 // 普通单栏简历不受影响：标题独占一行，没有窄栏
@@ -33,10 +33,10 @@ for (const hf of [false, true]) {
 { const r = C.splitNameRole;
   ok(JSON.stringify(r('律师案件协作看板 ｜ 业务流程产品实践')) === '["律师案件协作看板","业务流程产品实践"]', '认「｜」');
   ok(JSON.stringify(r('法律业务 AI 工作流    AI 应用实践')) === '["法律业务 AI 工作流","AI 应用实践"]', '认大空隙');
-  ok(JSON.stringify(r('简历设计网站 CV ME（https://cvme666.netlify.app/） 产品项目')) === '["简历设计网站 CV ME（https://cvme666.netlify.app/）","产品项目"]', '认「名称（网址） 简介」');
+  ok(JSON.stringify(r('简历设计网站 CV ME（https://braveguyisme.github.io/CV-Me/） 产品项目')) === '["简历设计网站 CV ME（https://braveguyisme.github.io/CV-Me/）","产品项目"]', '认「名称（网址） 简介」');
   ok(r('某某案') === null && r('清华大学 计算机系') === null && r('Acme Corp, Senior Software Engineer') === null && r('示例大学 <a href="x">项目地址</a>') === null && r('简历网站 <a href="x">观看视频</a>') === null, '认不准的不乱拆（名称后只跟一个链接，不当成简介）');
   ok(JSON.stringify(r('<a href="x">CV ME</a> 产品项目')) === '["<a href=\\"x\\">CV ME</a>","产品项目"]', '名称本身是链接、后面跟简介：照样拆');
-  const m = C.parseText('项目经历\n简历设计网站 CV ME（https://cvme666.netlify.app/） 产品项目\n- 产品定义：从编辑扩展到流程。');
+  const m = C.parseText('项目经历\n简历设计网站 CV ME（https://braveguyisme.github.io/CV-Me/） 产品项目\n- 产品定义：从编辑扩展到流程。');
   ok(C.htmlToText(m.sections[0].items[0].role) === '产品项目', '导入纯文本时自动拆进职位栏'); }
 
 /* 折行：版心右边有个异常靠右的块时，折行也要能合并；要点开头的概括词自动加粗 */

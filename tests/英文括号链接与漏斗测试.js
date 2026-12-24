@@ -44,7 +44,7 @@ ok(!/（把你的简历粘贴在这里）/.test(C.mdImportPrompt('zh','我的简
     return html.replace(/<script src="([^"]+)"><\/script>/g, (mm, f) => { let c = fs.readFileSync(dir + f, 'utf8'); if (f === 'config.js') c = c.replace("goatcounter: ''", "goatcounter: 'cvme'").replace("umamiId: ''", "umamiId: 'abc-123'"); return '<script>' + c.replace(/<\/script/g, '<\\/script') + '</script>'; });
   }
   const calls = [];
-  const dom = new JSDOM(build(), { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://cvme666.netlify.app/', beforeParse(w) {
+  const dom = new JSDOM(build(), { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://braveguyisme.github.io/CV-Me/', beforeParse(w) {
     w.matchMedia = q => ({ matches: false, addEventListener() {}, addListener() {} }); w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = function () {};
     w.umami = { track: n => calls.push(n) }; w.goatcounter = { count: () => calls.push('gc') };
     w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => {}; w.HTMLAnchorElement.prototype.click = function () {};
